@@ -1,9 +1,15 @@
 package com.example.ulkan
 
-import kotlinx.serialization.SerialName
+import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.Serializable
 
+/**
+ * A data class to represent a single IPTV channel.
+ *
+ * This class is used by Kotlinx Serialization to parse the JSON response from the IPTV API.
+ */
 @Serializable
+@OptIn(InternalSerializationApi::class)
 data class Channel(
     val id: String,
     val name: String,
@@ -21,5 +27,5 @@ data class Channel(
     val closed: String? = null,
     val replaced_by: String? = null,
     val website: String? = null,
-    val logo: String,
+    val logo: String
 )
